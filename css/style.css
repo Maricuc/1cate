@@ -1,0 +1,2221 @@
+
+/* =================================
+   MARGOOO — FONT CONNECTION
+================================= */
+
+/* TT TRAVELS NEXT (проверь, woff2 у тебя или ttf в папке) */
+@font-face {
+  font-family: 'TT Travels Next';
+  src: url('../fonts/tt-travels-next-trl/TT-Travels-Next-Trial-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TT Travels Next';
+  src: url('../fonts/tt-travels-next-trl/TT-Travels-Next-Trial-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TT Travels Next';
+  src: url('../fonts/tt-travels-next-trl/TT-Travels-Next-Trial-DemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TT Travels Next';
+  src: url('../fonts/tt-travels-next-trl/TT-Travels-Next-Trial-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* MONTSERRAT (тут точно woff2) */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../fonts/montserrat/Montserrat-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../fonts/montserrat/Montserrat-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../fonts/montserrat/Montserrat-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../fonts/montserrat/Montserrat-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+
+/* =================================
+   TYPOGRAPHY SYSTEM
+================================= */
+
+:root {
+  --font-heading: 'TT Travels Next', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Главные заголовки */
+h1, h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+/* Заголовки карточек */
+h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+/* Кнопки и навигация */
+button,
+input,
+textarea,
+nav {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* ============================================================
+   1. CSS-ПЕРЕМЕННЫЕ
+   ============================================================ */
+:root {
+  --color-bg:               #ffffff;
+  --color-bg-dark:          #000000;
+  --color-text:             #1a1a2e;
+  --color-text-light:       #ffffff;
+  --color-text-muted:       #dddddd;
+  --color-accent:           #9c51ff;
+  --color-accent-light:     #b87cff;
+  --color-accent-dark:      #7c3aed;
+  --color-accent-deep:      #5e2a84;
+
+  --space-xs:   0.5rem;
+  --space-sm:   1rem;
+  --space-md:   1.5rem;
+  --space-lg:   2rem;
+  --space-xl:   4rem;
+
+  --radius-lg:   2rem;
+  --radius-pill: 40px;
+
+  --container-max: 1280px;
+  --blur-glass:    12px;
+
+  --font-main:    'Montserrat', system-ui, sans-serif;
+  --font-heading: 'TT Travels Next Trl', 'TT Travels', 'Montserrat', sans-serif;
+
+  --transition: 0.3s ease;
+}
+
+/* ============================================================
+   2. НОРМАЛИЗАЦИЯ / СБРОС
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.5L10 21z" fill="%239c51ff" stroke="%23ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>') 3 3, auto;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; border: none; background: none; }
+button { cursor: pointer; }
+ul { list-style: none; }
+
+/* ============================================================
+   3. ТИПОГРАФИКА
+   ============================================================ */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.section-title {
+  font-size: 2.4rem;
+  margin-bottom: var(--space-lg);
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--color-accent);
+  border-radius: 4px;
+}
+
+.section-title--light { color: var(--color-text-light); }
+.section-title--light::after { background: var(--color-accent-light); }
+
+/* ============================================================
+   4. ХЕДЕР
+   ============================================================ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.header__logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-text);
+  text-shadow: 0 2px 10px rgba(255,255,255,0.8); /* Тень для читаемости на видео */
+}
+
+.header__logo-accent { color: var(--color-accent); }
+
+.header__nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 30px;
+}
+
+.header__link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  transition: color 0.2s;
+  text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+}
+
+.header__link:hover { color: var(--color-accent); }
+
+.header__icons {
+  display: flex;
+  gap: 15px;
+}
+
+.header__icon {
+  color: var(--color-text);
+  font-size: 1.2rem;
+  transition: color 0.2s;
+  text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+}
+
+.header__icon:hover { color: var(--color-accent); }
+
+/* ============================================================
+   5. СЛАЙДЫ (Общая секция)
+   ============================================================ */
+.slide {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10rem var(--space-xl) 5rem;
+  overflow: hidden;
+}
+
+.slide--dark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+}
+
+/* ============================================================
+   6. ПЯТНА (Блобы)
+   ============================================================ */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle, rgba(156, 81, 255, 0.35) 0%, rgba(156, 81, 255, 0.05) 60%, rgba(156, 81, 255, 0) 85%);
+}
+
+.blob--light-1 { width: 600px; height: 600px; top: -5%;   left: -200px; opacity: 0.9; }
+.blob--light-2 { width: 700px; height: 700px; bottom: -10%; right: -250px; opacity: 0.85; }
+.blob--light-3 { width: 500px; height: 500px; top: 40%;   right: -80px;  opacity: 0.8; }
+.blob--light-4 { width: 480px; height: 480px; bottom: 15%; left: -150px; opacity: 0.75; }
+
+.blob--dark-1  { width: 550px; height: 550px; top: 5%;    left: -120px;  opacity: 0.6; }
+.blob--dark-2  { width: 620px; height: 620px; bottom: -5%; right: -180px; opacity: 0.55; }
+
+/* ============================================================
+   7. КНОПКИ
+   ============================================================ */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.btn--glass {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--color-text);
+}
+
+.btn--glass:hover {
+  background: rgba(156, 81, 255, 0.85);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: scale(0.97);
+  box-shadow: 0 8px 20px rgba(156, 81, 255, 0.4);
+}
+
+.btn--dark {
+  background: rgba(80, 70, 120, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+.btn--dark:hover { background: rgba(100, 80, 150, 0.9); border-color: rgba(255, 255, 255, 0.7); transform: scale(0.97); }
+
+/* ============================================================
+   8. HERO (Видео, текст, фото)
+   ============================================================ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8rem;
+  padding-bottom: 2rem;
+}
+
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 115%;
+  min-height: 115%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Контейнер с контентом (теперь текст по центру или чуть левее) */
+.hero__container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column; /* Выстраиваем в колонку */
+  align-items: flex-start; /* Прижимаем к левому краю */
+  justify-content: center;
+  gap: var(--space-xl);
+}
+
+.hero__text-block {
+  flex: 1;
+  max-width: 650px;
+  width: 100%;
+  /* Убираем жесткую высоту, если она где-то была */
+  height: auto; 
+  /* Добавляем отступы, чтобы текст не прилипал к краям */
+  padding: 3rem; 
+}
+
+/* Текст с белой тенью для читаемости на видео */
+.hero__title {
+  font-size: 5rem;
+  line-height: 0.95;
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+  letter-spacing: -0.03em;
+  text-shadow: 0 4px 20px rgba(255, 255, 255, 1), 0 0 8px rgba(255, 255, 255, 0.9); 
+}
+
+.hero__title-accent { color: var(--color-accent); }
+
+.hero__lead {
+  font-size: 1.3rem;
+  color: var(--color-text);
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 1);
+}
+
+.hero__text {
+  font-size: 1rem;
+  color: #2a2a3e;
+  font-weight: 500;
+  margin-bottom: var(--space-lg);
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 1);
+}
+
+.hero__photo-wrap {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.hero__photo {
+  width: 380px;
+  height: 480px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 4px dashed var(--color-accent);
+  box-shadow: 0 0 40px rgba(156, 81, 255, 0.3);
+  transition: transform var(--transition);
+}
+
+.hero__photo:hover { transform: scale(1.02); }
+
+/* ============================================================
+   9. СОЦСЕТИ (Идеальный белый круг)
+   ============================================================ */
+.hero__social-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Фиолетовая панель */
+.hero__social-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background: var(--color-accent);
+  padding: 25px 15px;
+  border-radius: 30px 0 0 30px; /* Закругления слева */
+  pointer-events: auto;
+  position: absolute;
+  right: 0;
+  box-shadow: -10px 0 30px rgba(156, 81, 255, 0.2);
+}
+
+/* Контейнер иконки */
+.social-item {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ссылка (иконка) */
+.hero__social-link {
+  color: #ffffff; /* Изначально белая */
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease; /* Плавная смена цвета */
+}
+
+/* МАГИЯ: Создаем белый круг, который выезжает */
+.social-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff; /* Белый круг */
+  z-index: 1;
+  
+  /* Изначально круг спрятан и совпадает с панелью */
+  transform: translateX(0);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+}
+
+/* ЭФФЕКТ ПРИ НАВЕДЕНИИ */
+.social-item:hover::before {
+  /* Белый круг выезжает влево за край панели */
+  transform: translateX(-25px); 
+  opacity: 1; /* Появляется */
+}
+
+/* Иконка при наведении становится фиолетовой (чтобы было видно на белом) */
+.social-item:hover .hero__social-link {
+  color: var(--color-accent); /* Фиолетовый цвет иконки */
+  transform: translateX(-25px); /* Иконка едет вместе с кругом */
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+
+/* Эффект для клавиатуры (Tab) */
+.social-item:focus-within::before {
+  transform: translateX(-25px);
+  opacity: 1;
+}
+
+.social-item:focus-within .hero__social-link {
+  color: var(--color-accent);
+  transform: translateX(-25px);
+  outline: none;
+}
+
+
+/* ============================================================
+   10. ОСТАЛЬНЫЕ СЕКЦИИ
+   ============================================================ */
+.about__container, .skills__container, .projects__container, .contact__container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.about__grid, .skills__grid, .projects__grid {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  margin-top: var(--space-md);
+}
+
+.about__box {
+  flex: 1;
+  min-width: 260px;
+  padding: var(--space-lg);
+  background: rgba(20, 20, 30, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(156, 81, 255, 0.4);
+  border-radius: var(--radius-lg);
+}
+
+.about__title { font-size: 1.6rem; color: var(--color-text-light); margin-bottom: var(--space-sm); }
+.about__text, .about__list { color: var(--color-text-muted); line-height: 1.8; }
+.about__list-item strong { color: var(--color-text-light); }
+.about__tag { display: inline-block; padding: 0.2rem 0.8rem; background: var(--color-accent-deep); border-radius: var(--radius-pill); font-size: 0.7rem; font-weight: 600; color: #ffffff; }
+
+.card {
+  padding: var(--space-lg) var(--space-md);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: all var(--transition);
+  flex: 1;
+  min-width: 240px;
+}
+
+.card:hover {
+  background: rgba(156, 81, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.9);
+  color: #ffffff;
+  transform: translateY(-6px);
+}
+
+.card__icon { font-size: 2.2rem; margin-bottom: var(--space-xs); }
+.card__title { font-size: 1.1rem; margin-bottom: var(--space-xs); color: var(--color-text); }
+.card__text { font-size: 0.95rem; color: var(--color-text); }
+
+/* Бегущая строка */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  background: rgba(156, 81, 255, 0.2);
+  border-radius: var(--radius-pill);
+  padding: var(--space-sm) 0;
+  margin-top: var(--space-lg);
+}
+.marquee__track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marqueeScroll 14s linear infinite;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #e0d4ff;
+}
+.marquee__item { margin: 0 var(--space-md); }
+@keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+
+
+
+/* ============================================================
+   11. ЛАПКИ
+   ============================================================ */
+.paw {
+  position: absolute;
+  pointer-events: none;
+  font-size: 22px;
+  z-index: 9999;
+  -webkit-text-stroke: 1.5px #9c51ff;
+  color: transparent;
+  filter: drop-shadow(0 0 2px rgba(156, 81, 255, 0.6));
+  transform: translate(-50%, -50%) scale(var(--start-scale, 1)) rotate(var(--random-rotate, 20deg));
+  animation: pawFade 1s ease-out forwards;
+}
+@keyframes pawFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(calc(var(--start-scale, 1) * 1.5)) rotate(var(--random-rotate, 20deg)); }
+}
+
+/* ============================================================
+   12. КНОПКА НАВЕРХ
+   ============================================================ */
+.scroll-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: var(--color-accent);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+.scroll-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.scroll-top:hover { background: var(--color-accent); color: #ffffff; }
+
+/* ============================================================
+   13. АДАПТИВ
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero__container {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: var(--space-lg);
+    padding-top: 4rem;
+  }
+  .hero__text-block { max-width: 100%; }
+  .hero__title { font-size: 3.5rem; }
+  .hero__photo { width: 280px; height: 360px; }
+  
+  .hero__social-bar {
+    padding: 20px 10px;
+    border-radius: 20px 0 0 20px;
+  }
+  
+  .header__nav { display: none; } /* Скрываем меню на телефонах, чтобы не наезжало */
+  .about__grid, .skills__grid, .projects__grid { flex-direction: column; }
+}
+
+/* Стеклянная плашка для текста на главной */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.4); /* Полупрозрачный белый */
+  backdrop-filter: blur(16px);          /* Размытие фона под плашкой */
+  -webkit-backdrop-filter: blur(16px);  /* Для Safari */
+  border: 1px solid rgba(255, 255, 255, 0.6); /* Светлая рамка */
+  border-radius: 2rem;                  /* Скругленные углы */
+  padding: 3rem;                        /* Отступы внутри плашки */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Легкая тень */
+}
+
+/* =========================================
+   ФОН И ЗАТЕМНЕНИЕ СЕКЦИИ ABOUT
+   ========================================= */
+.about {
+  position: relative;
+  background-image: url('../images/hero/tr.png');
+  background-size: 100% auto;
+  background-position: top center;
+  background-repeat: repeat-y;
+  /* Убеждаемся, что контент выравнивается по центру */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Затемняющая пленка (стала светлее) */
+.about::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25); /* Уменьшили затемнение с 0.5 до 0.25 */
+  z-index: 1; 
+  pointer-events: none;
+}
+
+/* Возвращаем контейнеру правильное центрирование и поднимаем наверх */
+.about__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-top: 0; 
+  
+  /* Центрируем контент внутри контейнера */
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  text-align: center; /* Центрируем текст (если нужно) */
+}
+
+
+/* =========================================
+   ОФОРМЛЕНИЕ СЕКЦИИ "ЧТО Я МОГУ"
+   ========================================= */
+#skills {
+  background-color: #FFF8F3; /* Молочно-белый фон для всей секции */
+}
+
+/* Делаем твой заголовок темно-фиолетовым, чтобы он красиво смотрелся на фоне */
+#skills .section-title {
+  color: #211E32; 
+}
+
+#skills .section-title::after {
+  background-color: #A34DF4; /* Фиолетовая полоска под заголовком */
+}
+
+#skills .skills__lead {
+  color: #6a6580; /* Делаем текст описания чуть мягче */
+}
+
+/* =========================================
+   СЕТКА И КАРТОЧКИ НАВЫКОВ
+   ========================================= */
+.my-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* По 2 карточки в ряд */
+  gap: 2rem;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.my-skills-card {
+  position: relative;
+  padding: 3rem 2rem;
+  border-radius: 30px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  z-index: 1;
+}
+
+.my-skills-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(163, 77, 244, 0.15);
+}
+
+.card-peach { background-color: #FBE3CE; }
+.card-lavender { background-color: #EEDFFF; }
+
+.my-skills-card-title {
+  font-family: var(--font-heading); /* Используем твой шрифт заголовков */
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #211E32;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.my-skills-card-text {
+  font-size: 1rem;
+  color: #4a4560;
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
+}
+
+/* Декоративные элементы */
+.deco-star {
+  position: absolute;
+  color: #A34DF4;
+  font-size: 1.5rem;
+  opacity: 0.4;
+  z-index: 0;
+  transition: transform 0.4s ease;
+}
+
+.my-skills-card:hover .deco-star { transform: scale(1.3) rotate(45deg); }
+.deco-star-1 { top: 20px; right: 20px; font-size: 2rem; }
+.deco-star-2 { bottom: 20px; left: 20px; font-size: 1.5rem; }
+.deco-star-3 { top: 30px; right: 30px; font-size: 2.5rem; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #A34DF4;
+  opacity: 0.15;
+  z-index: 0;
+  transition: transform 0.4s ease;
+}
+
+.my-skills-card:hover .deco-circle { transform: scale(1.5); }
+.deco-circle-1 { width: 80px; height: 80px; bottom: -20px; right: -20px; }
+.deco-circle-2 { width: 100px; height: 100px; top: -30px; right: -30px; background-color: #A34DF4; opacity: 0.2; }
+.deco-circle-3 { width: 60px; height: 60px; bottom: 40px; left: -20px; }
+
+/* Адаптивность */
+@media (max-width: 900px) {
+  .my-skills-grid {
+    grid-template-columns: 1fr; /* На мобильных в одну колонку */
+  }
+}
+
+/* =========================================
+   ЖЕСТКАЯ ЗАМЕНА СТИЛЕЙ ДЛЯ СЕКЦИИ НАВЫКОВ
+   ========================================= */
+#skills {
+  background-color: #FFF8F3 !important; /* Молочно-белый фон */
+}
+
+#skills .section-title {
+  color: #211E32 !important; /* Темно-фиолетовый заголовок */
+}
+
+#skills .section-title::after {
+  background-color: #A34DF4 !important; /* Фиолетовая полоска */
+}
+
+#skills .skills__lead {
+  color: #6a6580 !important;
+}
+
+/* Сетка карточек */
+.my-skills-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important; /* По 2 в ряд */
+  gap: 2rem !important;
+  margin-top: 2rem !important;
+  width: 100% !important;
+}
+
+/* Базовая карточка */
+.my-skills-card {
+  position: relative !important;
+  padding: 3rem 2rem !important;
+  border-radius: 30px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease !important;
+  z-index: 1 !important;
+  border: none !important; /* Убираем рамки от старых стилей */
+  box-shadow: none !important; /* Убираем старые тени */
+}
+
+.my-skills-card:hover {
+  transform: translateY(-10px) !important;
+  box-shadow: 0 15px 30px rgba(163, 77, 244, 0.15) !important;
+}
+
+/* Цвета карточек */
+.card-peach { background-color: #FBE3CE !important; }
+.card-lavender { background-color: #EEDFFF !important; }
+
+/* Текст внутри */
+.my-skills-card-title {
+  font-family: var(--font-heading) !important;
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  color: #211E32 !important;
+  margin-bottom: 1rem !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.my-skills-card-text {
+  font-size: 1rem !important;
+  color: #4a4560 !important;
+  line-height: 1.6 !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* Декор (звездочки и кружочки) */
+.deco-star {
+  position: absolute !important;
+  color: #A34DF4 !important;
+  font-size: 1.5rem !important;
+  opacity: 0.4 !important;
+  z-index: 0 !important;
+  transition: transform 0.4s ease !important;
+}
+
+.my-skills-card:hover .deco-star { transform: scale(1.3) rotate(45deg) !important; }
+.deco-star-1 { top: 20px !important; right: 20px !important; font-size: 2rem !important; }
+.deco-star-2 { bottom: 20px !important; left: 20px !important; font-size: 1.5rem !important; }
+.deco-star-3 { top: 30px !important; right: 30px !important; font-size: 2.5rem !important; }
+
+.deco-circle {
+  position: absolute !important;
+  border-radius: 50% !important;
+  background-color: #A34DF4 !important;
+  opacity: 0.15 !important;
+  z-index: 0 !important;
+  transition: transform 0.4s ease !important;
+}
+
+.my-skills-card:hover .deco-circle { transform: scale(1.5) !important; }
+.deco-circle-1 { width: 80px !important; height: 80px !important; bottom: -20px !important; right: -20px !important; }
+.deco-circle-2 { width: 100px !important; height: 100px !important; top: -30px !important; right: -30px !important; opacity: 0.2 !important; }
+.deco-circle-3 { width: 60px !important; height: 60px !important; bottom: 40px !important; left: -20px !important; }
+
+/* Адаптив */
+@media (max-width: 900px) {
+  .my-skills-grid {
+    grid-template-columns: 1fr !important; /* В одну колонку на мобильных */
+  }
+}
+
+
+/* ==========================================
+   PORTFOLIO — МОИ НАВЫКИ И РАБОТЫ
+========================================== */
+
+.portfolio {
+    --portfolio-accent: var(--color-accent, #9c51ff);
+    --portfolio-text: #493b53;
+    --portfolio-muted: #97899f;
+    --portfolio-light: #fffaff;
+    --portfolio-border: #eee3f7;
+
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 100px 7%;
+    background: var(--portfolio-light);
+    color: var(--portfolio-text);
+    overflow: hidden;
+}
+
+.portfolio,
+.portfolio * {
+    box-sizing: border-box;
+}
+
+.portfolio__container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   ЗАГОЛОВОК
+========================================== */
+
+.portfolio__header {
+    max-width: 760px;
+    margin: 0 auto 65px;
+    text-align: center;
+    scroll-margin-top: 110px;
+}
+
+.portfolio__eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--portfolio-accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: lowercase;
+}
+
+.portfolio__title {
+    margin: 0 0 22px;
+    color: var(--portfolio-text);
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+.portfolio__title span {
+    color: var(--portfolio-accent);
+}
+
+.portfolio__description {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--portfolio-muted);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+
+/* ==========================================
+   СПИСОК КАТЕГОРИЙ
+========================================== */
+
+.portfolio__categories {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.portfolio-category {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--portfolio-border);
+    border-radius: 25px;
+    background: #ffffff;
+    box-shadow: 0 7px 25px rgba(91, 54, 116, 0.045);
+    transition:
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.portfolio-category:hover {
+    border-color: rgba(156, 81, 255, 0.3);
+    box-shadow: 0 12px 35px rgba(156, 81, 255, 0.09);
+}
+
+
+/* ==========================================
+   КНОПКА КАТЕГОРИИ
+========================================== */
+
+.portfolio-category__button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    min-height: 125px;
+    padding: 25px 32px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: var(--portfolio-text);
+    text-align: left;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease;
+}
+
+.portfolio-category__button:hover {
+    background: #fdfaff;
+}
+
+.portfolio-category__button:focus-visible {
+    outline: 2px solid var(--portfolio-accent);
+    outline-offset: -4px;
+}
+
+
+/* Номер */
+
+.portfolio-category__number {
+    flex-shrink: 0;
+    color: #c9b4dd;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+
+/* Название и описание */
+
+.portfolio-category__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.portfolio-category__name {
+    color: var(--portfolio-text);
+    font-size: clamp(19px, 2.5vw, 25px);
+    font-weight: 600;
+    line-height: 1.35;
+    transition: color 0.3s ease;
+}
+
+.portfolio-category__subtitle {
+    color: var(--portfolio-muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+
+/* Круглая кнопка плюс */
+
+.portfolio-category__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+    background: #f5edfc;
+    color: var(--portfolio-accent);
+
+    font-size: 25px;
+    font-weight: 300;
+
+    transition:
+        transform 0.4s ease,
+        background 0.35s ease,
+        color 0.35s ease;
+}
+
+
+/* Активная категория */
+
+.portfolio-category.is-open {
+    border-color: rgba(156, 81, 255, 0.25);
+}
+
+.portfolio-category.is-open
+.portfolio-category__name {
+    color: var(--portfolio-accent);
+}
+
+.portfolio-category.is-open
+.portfolio-category__icon {
+    transform: rotate(45deg);
+    background: var(--portfolio-accent);
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   РАСКРЫВАЮЩАЯСЯ ГАЛЕРЕЯ
+========================================== */
+
+.portfolio-category__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s ease;
+}
+
+.portfolio-category.is-open
+.portfolio-category__panel {
+    grid-template-rows: 1fr;
+}
+
+.portfolio-category__panel > .portfolio-gallery,
+.portfolio-category__panel > .portfolio-empty {
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        opacity 0.35s ease,
+        padding 0.4s ease;
+}
+
+.portfolio-category.is-open
+.portfolio-category__panel > .portfolio-gallery {
+    padding: 5px 32px 35px;
+    opacity: 1;
+}
+
+.portfolio-category.is-open
+.portfolio-category__panel > .portfolio-empty {
+    padding: 35px 32px;
+    opacity: 1;
+}
+
+
+/* ==========================================
+   ЖУРНАЛЬНАЯ ГАЛЕРЕЯ
+========================================== */
+
+.portfolio-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 26px;
+    align-items: start;
+}
+
+
+/* ==========================================
+   КАРТОЧКИ ПРОЕКТОВ
+========================================== */
+
+.portfolio-project {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.portfolio-project__image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+
+    border-radius: 19px;
+    background: #f1e8f8;
+}
+
+.portfolio-project__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition:
+        transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.portfolio-project:hover
+.portfolio-project__image img {
+    transform: scale(1.055);
+}
+
+
+/* Подписи */
+
+.portfolio-project__info {
+    padding: 15px 5px 5px;
+}
+
+.portfolio-project__info > span {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--portfolio-accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.portfolio-project__info h3 {
+    margin: 0 0 7px;
+    color: var(--portfolio-text);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.portfolio-project__info p {
+    margin: 0;
+    color: var(--portfolio-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   ПУСТАЯ КАТЕГОРИЯ UX/UI
+========================================== */
+
+.portfolio-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 150px;
+    padding: 0 20px;
+
+    text-align: center;
+    color: var(--portfolio-muted);
+}
+
+.portfolio-empty__icon {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--portfolio-accent);
+    font-size: 32px;
+}
+
+.portfolio-empty p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   НИЖНЯЯ ЧАСТЬ
+========================================== */
+
+.portfolio__footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 65px;
+    color: var(--portfolio-muted);
+    text-align: center;
+}
+
+.portfolio__footer span {
+    color: var(--portfolio-accent);
+    font-size: 20px;
+}
+
+.portfolio__footer p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ
+========================================== */
+
+@media (max-width: 900px) {
+
+    .portfolio {
+        padding: 85px 5%;
+    }
+
+    .portfolio__header {
+        margin-bottom: 50px;
+    }
+
+    .portfolio-category__button {
+        min-height: 115px;
+        padding: 22px 25px;
+        gap: 20px;
+    }
+
+    .portfolio-category.is-open
+    .portfolio-category__panel > .portfolio-gallery {
+        padding: 5px 25px 28px;
+    }
+
+    .portfolio-gallery {
+        gap: 25px 20px;
+    }
+
+}
+
+
+/* ==========================================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+========================================== */
+
+@media (max-width: 600px) {
+
+    .portfolio {
+        padding: 65px 5%;
+    }
+
+    .portfolio__header {
+        margin-bottom: 38px;
+    }
+
+    .portfolio__eyebrow {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .portfolio__title {
+        font-size: clamp(30px, 8vw, 40px);
+        letter-spacing: -1px;
+    }
+
+    .portfolio__description {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .portfolio__categories {
+        gap: 14px;
+    }
+
+    .portfolio-category {
+        border-radius: 19px;
+    }
+
+    .portfolio-category__button {
+        min-height: 100px;
+        padding: 17px 15px;
+        gap: 12px;
+    }
+
+    .portfolio-category__number {
+        font-size: 12px;
+    }
+
+    .portfolio-category__name {
+        font-size: 16px;
+    }
+
+    .portfolio-category__subtitle {
+        font-size: 11px;
+    }
+
+    .portfolio-category__icon {
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+    }
+
+    .portfolio-category.is-open
+    .portfolio-category__panel > .portfolio-gallery {
+        padding: 5px 15px 22px;
+    }
+
+    .portfolio-category.is-open
+    .portfolio-category__panel > .portfolio-empty {
+        padding: 25px 15px;
+    }
+
+    .portfolio-gallery {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .portfolio-project__image {
+        aspect-ratio: 4 / 3;
+        border-radius: 15px;
+    }
+
+    .portfolio-project__info {
+        padding-top: 12px;
+    }
+
+    .portfolio-project__info h3 {
+        font-size: 16px;
+    }
+
+    .portfolio-project__info p {
+        font-size: 12px;
+    }
+
+    .portfolio__footer {
+        gap: 8px;
+        margin-top: 40px;
+    }
+
+    .portfolio__footer p {
+        font-size: 11px;
+    }
+
+    .portfolio__footer span {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ==========================================
+   УМЕНЬШЕНИЕ АНИМАЦИИ
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portfolio *,
+    .portfolio *::before,
+    .portfolio *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
+
+
+
+/* ===== DARK FOOTER ===== */
+
+.footer {
+  position: relative;
+  padding: 70px 8% 25px;
+  background: #21182b;
+  color: #fffaff;
+  border-top: 1px solid rgba(183, 133, 255, 0.2);
+  overflow: hidden;
+}
+
+.footer::before {
+  content: "✿";
+  position: absolute;
+  right: 8%;
+  top: 0;
+  font-size: 150px;
+  color: rgba(156, 81, 255, 0.09);
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 50px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-bottom: 55px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer__logo {
+  display: inline-block;
+  color: #fffaff;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.footer__logo span {
+  color: #b785ff;
+  margin-left: 5px;
+}
+
+.footer__description {
+  max-width: 300px;
+  margin-top: 18px;
+  color: #b7a9c5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer__contacts,
+.footer__socials {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.footer__contacts h3,
+.footer__socials h3 {
+  margin-bottom: 8px;
+  color: #fffaff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.footer__contacts a,
+.footer__socials a {
+  color: #b7a9c5;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer__contacts a:hover,
+.footer__socials a:hover {
+  color: #c99dff;
+  transform: translateX(5px);
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-top: 22px;
+  border-top: 1px solid rgba(183, 133, 255, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.footer__bottom p {
+  color: #8f809d;
+  font-size: 12px;
+}
+
+.footer__up {
+  color: #c99dff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.footer__up:hover {
+  transform: translateY(-4px);
+}
+
+/* Адаптация */
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 45px 6% 20px;
+  }
+
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__brand {
+    grid-column: auto;
+  }
+
+  .footer__logo {
+    font-size: 29px;
+  }
+}
+
+
+/* ===== MARGOOO GLOBAL TYPOGRAPHY ===== */
+
+:root {
+  --font-main: 'Montserrat', system-ui, sans-serif;
+  --font-heading: 'TT Travels Next', sans-serif;
+}
+
+/* Основной шрифт */
+body {
+  font-family: var(--font-main);
+}
+
+/* Заголовки */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.section-title,
+.hero__title,
+.portfolio__title,
+.portfolio-category__name,
+.portfolio-project__info h3,
+.my-skills-card-title,
+.header__logo,
+.footer__logo {
+  font-family: var(--font-heading);
+}
+
+/* Начертания заголовков */
+h1,
+h2 {
+  font-weight: 600;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 500;
+}
+
+/* Кнопки, формы и навигация */
+button,
+input,
+textarea,
+select,
+nav {
+  font-family: var(--font-main);
+}
+
+/* Иконки Font Awesome */
+.fa,
+.fas,
+.far,
+.fab,
+.fa-solid,
+.fa-regular,
+.fa-brands {
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands";
+}
+
+
+/* =========================================
+   БЕГУЩАЯ СТРОКА В НАЧАЛЕ 2 СТРАНИЦЫ
+   ========================================= */
+.marquee-top-about {
+  position: absolute;
+  top: 0; /* Прибито к самому верху секции About */
+  left: 0;
+  width: 100%;
+  background: var(--color-accent); /* Фиолетовый фон */
+  padding: 15px 0;
+  overflow: hidden;
+  z-index: 5;
+  border-bottom: 1px solid rgba(255,255,255,0.2); /* Легкая рамка снизу */
+}
+
+.marquee-top-about .marquee__track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marqueeScroll 14s linear infinite;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #ffffff; /* Белый текст */
+}
+
+.marquee-top-about .marquee__item {
+  margin: 0 var(--space-md);
+}
+
+/* =========================================
+   ОБНОВЛЕНИЕ СЕКЦИИ ABOUT
+   ========================================= */
+
+/* 1. Поднимаем заголовок и контент, чтобы не наезжало на бегущую строку */
+.about__container {
+  padding-top: 10px; /* Перебиваем стандартный отступ слайда (10rem) */
+  align-items: flex-start; /* Прижимаем контент к верху */
+}
+
+/* 2. Делаем заголовок более выразительным */
+.about .section-title {
+  margin-bottom: 3rem;
+  font-size: 2.8rem;
+}
+
+/* 3. Фиолетовые стеклянные карточки */
+.about__box {
+  background: rgba(156, 81, 255, 0.15); /* Фиолетовый оттенок */
+  backdrop-filter: blur(20px);          /* Усиленное размытие */
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(156, 81, 255, 0.4); /* Фиолетовая рамка */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Легкая тень для объема */
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+/* Эффект при наведении на карточку */
+.about__box:hover {
+  background: rgba(156, 81, 255, 0.25);
+  transform: translateY(-5px);
+}
+
+/* 4. Оформление текста внутри */
+.about__title {
+  color: #000000;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.about__text {
+  color: #e0d4ff; /* Светло-фиолетовый текст для мягкости */
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* 5. Бейджи (если решишь их оставить) */
+.about__badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #000000;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  margin: 5px 5px 0 0;
+}
+
+/* 6. Список образования */
+.about__list-item {
+  margin-bottom: 1rem;
+  color: #e0d4ff;
+  font-size: 1.05rem;
+}
+
+.about__list-item strong {
+  color: #000000;
+  font-weight: 600;
+}
+
+/* Ссылка на курсы */
+.about__link {
+  color: #d1adfe;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.about__link:hover {
+  color: #000000;
+}
+
+/* =========================================
+   ЖЕСТКОЕ ВЫРАВНИВАНИЕ ЗАГОЛОВКА ABOUT
+   ========================================= */
+.about.slide {
+  align-items: flex-start !important; /* Прижимаем контент к верху */
+  padding-top: 100px !important;      /* Отступ от верха экрана (настрой под себя) */
+}
+
+/* Убираем лишние отступы у самого контейнера, чтобы он не мешал */
+.about__container {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* И обязательно сдвигаем сам заголовок, если у него есть свои отступы */
+.about .section-title {
+  margin-top: 0 !important;
+  margin-bottom: 2rem !important;
+}
+
+/* =========================================
+   КОНТАКТЫ (ФУТЕР) — СЕТКА
+   ========================================= */
+.contact__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Две равные колонки */
+  gap: 4rem; /* Отступ между колонками */
+  align-items: center; /* Выравниваем по центру по вертикали */
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Левая колонка: форма отзыва */
+.feedback {
+  width: 100%;
+}
+
+/* Правая колонка: контакты и соцсети */
+.contact__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Центрируем контент внутри правой колонки */
+  text-align: center;
+}
+
+/* Футер с копирайтом всегда снизу на всю ширину */
+.contact__container .footer {
+  grid-column: 1 / -1; /* Растягиваем на обе колонки */
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  text-align: center;
+}
+
+/* =========================================
+   АДАПТИВ ДЛЯ МОБИЛЬНЫХ (в одну колонку)
+   ========================================= */
+@media (max-width: 900px) {
+  .contact__container {
+    grid-template-columns: 1fr; /* На телефонах форма и контакты друг под другом */
+    gap: 2rem;
+  }
+}
+
+/* =========================================
+   ФОТО В КОНТАКТАХ (Справа)
+   ========================================= */
+.contact__photo-wrap {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.contact__photo {
+  width: 100%;
+  max-width: 320px; /* Ограничиваем размер, чтобы не было гигантским */
+  height: auto;
+  border-radius: 30px; /* Красивые скругления */
+  border: 3px solid var(--color-accent); /* Фиолетовая рамка */
+  box-shadow: 0 10px 30px rgba(156, 81, 255, 0.3); /* Фиолетовое свечение */
+  object-fit: cover;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Легкий эффект при наведении */
+.contact__photo:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(156, 81, 255, 0.5);
+}
+
+/* =========================================
+   РАМКА ДЛЯ ФОРМЫ ОТЗЫВА (Введите текст)
+   ========================================= */
+.feedback--glass {
+  background: rgba(30, 30, 45, 0.6); /* Темная полупрозрачная основа */
+  backdrop-filter: blur(16px);       /* Размытие фона под карточкой */
+  -webkit-backdrop-filter: blur(16px); /* Для Safari */
+  border: 2px solid rgba(156, 81, 255, 0.4); /* Фиолетовая рамка */
+  border-radius: 30px;               /* Красивые скругления */
+  padding: 3rem 2rem;                /* Внутренние отступы */
+  box-shadow: 0 10px 30px rgba(156, 81, 255, 0.2); /* Легкое фиолетовое свечение */
+  text-align: center;                /* Центрируем текст внутри */
+  height: 100%;                      /* Чтобы форма была одной высоты с фото */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Немного поправим заголовок и текст внутри рамки, чтобы было аккуратно */
+.feedback--glass .section-title {
+  margin-bottom: 1rem;
+}
+
+.feedback--glass .feedback__text {
+  margin-bottom: 2rem;
+  color: #dddddd;
+}
+
+/* ============================================================
+   ФУТЕР (DARK LUXURY + PURPLE NEON)
+   ============================================================ */
+.contact__container .footer {
+  grid-column: 1 / -1; /* Растягиваем на обе колонки */
+  position: relative;
+  margin-top: 4rem;
+  padding: 2rem 0;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.4); /* Приглушенный белый */
+  
+  /* Тонкая верхняя граница с градиентом */
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgba(156, 81, 255, 0.4), transparent) 1;
+  
+  /* Плавная анимация */
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Декоративные элементы вокруг текста */
+.contact__container .footer::before,
+.contact__container .footer::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.contact__container .footer::before {
+  left: 10%;
+}
+
+.contact__container .footer::after {
+  right: 10%;
+}
+
+/* Эффект при наведении на футер */
+.contact__container .footer:hover {
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 10px rgba(156, 81, 255, 0.6);
+}
+
+.contact__container .footer:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(5px);
+}
+
+.contact__container .footer:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(-5px);
+}
+
+/* ============================================================
+   АДАПТИВНОСТЬ ФУТЕРА
+   ============================================================ */
+@media (max-width: 768px) {
+  .contact__container .footer {
+    margin-top: 2.5rem;
+    padding: 1.5rem 0;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+  
+  /* На мобильных убираем декоративные звездочки, чтобы не мешали */
+  .contact__container .footer::before,
+  .contact__container .footer::after {
+    display: none;
+  }
+}
+
+/* =========================================
+   ИСПРАВЛЕНИЕ ФОНА СЕКЦИИ ABOUT
+   ========================================= */
+.about {
+  background-image: url('public/hero/tr.png') !important;
+  background-size: cover !important; 
+  background-position: center top !important; 
+  background-repeat: no-repeat !important; /* Отключает повторение (убирает шов) */
+  
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+
+/* ОТЧИЗНА: показываем баннер целиком, без обрезки */
+.portfolio-project--wide .portfolio-project__image {
+    aspect-ratio: 16 / 9;   /* под широкий баннер */
+    background: #000;        /* фон под поля, если картинка уже */
+}
+
+.portfolio-project--wide .portfolio-project__image img {
+    object-fit: contain;     /* вписываем целиком, без обрезки */
+    object-position: center;
+}
+
+/* =========================================
+   КАРТИНКА КОТА ПРИ ОТПРАВКЕ
+   ========================================= */
+.feedback__cat-img {
+  max-width: 150px; /* Размер котика */
+  height: auto;
+  border-radius: 20px; /* Скругленные углы */
+  margin-top: 1rem;
+  box-shadow: 0 5px 15px rgba(156, 81, 255, 0.4); /* Фиолетовое свечение */
+  border: 2px solid rgba(184, 124, 255, 0.5);
+  
+  /* Анимация появления */
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Ключевые кадры для эффекта "выпрыгивания" */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   ТЕКСТ БЛАГОДАРНОСТИ НАД КОТИКОМ
+   ========================================= */
+.feedback__thanks {
+  font-family: var(--font-heading);
+  color: var(--color-accent-light); /* Лавандовый цвет */
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px rgba(156, 81, 255, 0.5); /* Легкое фиолетовое свечение */
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* =========================================
+   ФОРМА ОТЗЫВА (Чистые стили)
+   ========================================= */
+
+/* 1. Обертка поля (внутри неё поле, заливка и кнопка) */
+.feedback__input-wrap {
+  position: relative !important;
+  width: 100% !important;
+  border-radius: 50px !important;
+  overflow: hidden !important;
+  background-color: rgba(20, 20, 30, 0.8) !important;
+  border: 1px solid rgba(156, 81, 255, 0.3) !important;
+  transition: border-color 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 54px !important; /* Фиксируем высоту */
+}
+
+/* Эффект при клике на поле */
+.feedback__input-wrap:focus-within {
+  border-color: rgba(184, 124, 255, 0.8) !important;
+  box-shadow: 0 0 15px rgba(156, 81, 255, 0.2) !important;
+}
+
+/* 2. Поле ввода */
+.feedback__input {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 1rem 4rem 1rem 1.5rem !important; /* Справа 4rem, чтобы текст не залезал под стрелочку */
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  outline: none !important;
+}
+
+.feedback__input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* 3. Заливка (градиент) */
+.feedback__fill {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 100% !important;
+  width: 0 !important;
+  z-index: 1 !important;
+  background: linear-gradient(90deg, #9c51ff 0%, #b87cff 100%) !important;
+  transition: width 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) !important;
+  pointer-events: none !important;
+}
+
+/* 4. Кнопка-стрелочка ВНУТРИ поля */
+.feedback__submit-btn {
+  position: absolute !important;
+  right: 6px !important; /* Прижимаем к правому краю */
+  top: 50% !important;
+  transform: translateY(-50%) !important; /* Центрируем по вертикали */
+  z-index: 3 !important;
+  
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  background: var(--color-accent) !important;
+  color: #ffffff !important;
+  font-size: 1.1rem !important;
+  
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  padding: 0 !important;
+}
+
+/* Эффект наведения на стрелочку */
+.feedback__submit-btn:hover {
+  background: var(--color-accent-light) !important;
+  transform: translateY(-50%) scale(1.08) !important;
+  box-shadow: 0 0 15px rgba(184, 124, 255, 0.8) !important;
+}
+
+/* Эффект нажатия */
+.feedback__submit-btn:active {
+  transform: translateY(-50%) scale(0.95) !important;
+}
+
+/* 5. Контейнер котика */
+.feedback__result {
+  display: none !important;
+  margin-top: 20px !important;
+  text-align: center !important;
+  max-width: 300px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.feedback__result.is-visible {
+  display: block !important;
+  animation: catPop 0.4s ease !important;
+}
+
+/* 6. Фото котика */
+.feedback__cat {
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 16px !important;
+  display: block !important;
+  box-shadow: 0 10px 30px rgba(156, 81, 255, 0.3) !important;
+  border: 2px solid rgba(156, 81, 255, 0.5) !important;
+}
+
+/* Прячем крестик */
+.feedback__close {
+  display: none !important;
+}
+
+/* Текст благодарности */
+.feedback__thanks {
+  font-family: var(--font-heading);
+  color: var(--color-accent-light);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px rgba(156, 81, 255, 0.5);
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes catPop {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

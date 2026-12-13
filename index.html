@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Портфолио веб-дизайнера Маргариты — брендинг, графика, интерфейсы и веб-дизайн">
+  <title>Маргарита | Веб-дизайнер</title>
+
+  <!-- ИКОНКИ САЙТА (FAVICONS) -->
+  <link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="manifest" href="manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="ms-icon-144x144.png">
+  <meta name="msapplication-config" content="browserconfig.xml">
+  <meta name="theme-color" content="#9c51ff">
+
+  <!-- OPEN GRAPH (Для красивого отображения в соцсетях) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="веб-диз-Марго">
+  <meta property="og:description" content="Портфолио веб-дизайнера. Брендинг, графический дизайн, интерфейсы. Создаю визуальные истории, которые удобно воплощать в жизнь.">
+  <meta property="og:url" content="https://maricuc.github.io/1cate/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Maricuc/1cate/main/cot.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Маргарита с котом">
+  <meta property="og:site_name" content="MARGOOO">
+  <meta property="og:locale" content="ru_RU">
+
+  <!-- Иконки FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- БИБЛИОТЕКА GSAP (Для анимаций) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Основные стили -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Schema.org (Для поисковых систем) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://maricuc.github.io/1cate/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Маргарита",
+      "url": "https://maricuc.github.io/1cate/",
+      "image": "https://raw.githubusercontent.com/Maricuc/1cate/main/cot.jpg",
+      "description": "Создаю визуальные истории, которые удобно воплощать в жизнь. Понимаю разработку игр, фронтенд и брендинг.",
+      "sameAs": [
+        "https://vk.ru/mfhvzo",
+        "https://t.me/tamae"
+      ],
+      "jobTitle": "Веб-дизайнер"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <header class="header">
+    <a href="#hero" class="header__logo">
+      MARGOOO<span class="header__logo-accent">✦</span>
+    </a>
+
+    <nav class="header__nav" id="mobile-nav">
+      <a href="#hero" class="header__link">главная</a>
+      <a href="#about" class="header__link">обо мне</a>
+      <a href="#skills" class="header__link">что могу</a>
+      <a href="#projects" class="header__link">работы</a>
+    </nav>
+
+    <div class="header__icons">
+      <a href="#contact" class="header__icon" aria-label="Контакты">
+        <i class="fas fa-envelope"></i>
+      </a>
+      <!-- Бургер -->
+      <button class="header__menu-btn" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero slide">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="images/hero/video.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero__social-wrapper">
+        <div class="hero__social-bar">
+          <div class="social-item">
+            <a href="https://instagram.com/ТВОЙ_НИК" target="_blank" rel="noopener noreferrer"
+              class="hero__social-link" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+          <div class="social-item">
+            <a href="https://t.me/tamae" target="_blank" rel="noopener noreferrer"
+              class="hero__social-link" aria-label="Telegram">
+              <i class="fab fa-telegram-plane"></i>
+            </a>
+          </div>
+          <div class="social-item">
+            <a href="https://vk.ru/mfhvzo" target="_blank" rel="noopener noreferrer"
+              class="hero__social-link" aria-label="VK">
+              <i class="fab fa-vk"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__container">
+        <div class="hero__text-block glass-panel">
+          <h1 class="hero__title">
+            ВЕБ<br>
+            <span class="hero__title-accent">ДИЗАЙНЕР.</span>
+          </h1>
+          <p class="hero__lead">Привет! Меня зовут <strong>Маргарита</strong>.</p>
+          <p class="hero__text">
+            Создаю визуальные истории, которые удобно воплощать в жизнь.
+            Понимаю разработку игр, фронтенд и брендинг.
+          </p>
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--glass">СМОТРЕТЬ РАБОТЫ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about slide slide--dark">
+      <div class="marquee-top-about">
+        <div class="marquee__track">
+          <span class="marquee__item">✦ ПОЧЕМУ Я — ПОЧЕМУ Я ✦</span>
+          <span class="marquee__item">✦ ПОЧЕМУ Я — ПОЧЕМУ Я ✦</span>
+          <span class="marquee__item">✦ ПОЧЕМУ Я — ПОЧЕМУ Я ✦</span>
+          <span class="marquee__item">✦ ПОЧЕМУ Я — ПОЧЕМУ Я ✦</span>
+        </div>
+      </div>
+
+      <div class="blob blob--dark-1"></div>
+      <div class="blob blob--dark-2"></div>
+
+      <div class="about__container">
+        <h2 class="section-title section-title--light">Обо мне &amp; образование</h2>
+
+        <div class="about__grid">
+          <div class="about__box about__box--personality">
+            <h3 class="about__title">Многогранность</h3>
+            <p class="about__text">
+              Дизайн + код: создаю визуальные истории, которые удобно
+              воплощать в жизнь. Понимаю разработку игр, фронтенд и брендинг.
+            </p>
+            <div class="about__badges">
+              <span class="about__badge">Упаковка, логотипы, интерфейсы</span>
+              <span class="about__badge">Программирование, Unity, геймдизайн</span>
+            </div>
+          </div>
+
+          <div class="about__box about__box--edu">
+            <ul class="about__list">
+              <li class="about__list-item"><strong>РГПУ им. А.И. Герцена</strong></li>
+              <li class="about__list-item"><strong>Информационные системы в дизайне</strong></li>
+              <li class="about__list-item">
+                <span class="about__tag">ДОП.КУРСЫ:</span>
+                <a href="https://vudaev.school" target="_blank" rel="noopener noreferrer" class="about__link">vudaev.school</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="portfolio slide" id="skills">
+      <div class="portfolio__container">
+        <header class="portfolio__header" id="projects">
+          <h2 class="portfolio__title">Мои навыки и работы<span>.</span></h2>
+        </header>
+
+        <div class="portfolio__categories">
+          <!-- 01. ЛОГОТИПЫ -->
+          <div class="portfolio-category">
+            <button class="portfolio-category__button" type="button" aria-expanded="false" aria-controls="portfolio-logos">
+              <span class="portfolio-category__number">01</span>
+              <span class="portfolio-category__content">
+                <span class="portfolio-category__name">Логотипы и айдентика</span>
+                <span class="portfolio-category__subtitle">Создание визуального образа бренда</span>
+              </span>
+              <span class="portfolio-category__icon">+</span>
+            </button>
+
+            <div class="portfolio-category__panel" id="portfolio-logos" aria-hidden="true">
+              <div class="portfolio-gallery">
+                <article class="portfolio-project">
+                  <div class="portfolio-project__image">
+                    <img src="images/hero/bob.png" alt="Логотип Бобрecсо" loading="lazy">
+                  </div>
+                  <div class="portfolio-project__info">
+                    <span>Логотип</span>
+                    <h3>Бобрecсо</h3>
+                    <p>Разработка фирменного персонажа и логотипа</p>
+                  </div>
+                </article>
+
+                <article class="portfolio-project">
+                  <div class="portfolio-project__image">
+                    <img src="images/hero/p.png" alt="Логотип Подвал" loading="lazy">
+                  </div>
+                  <div class="portfolio-project__info">
+                    <span>Логотип</span>
+                    <h3>Подвал</h3>
+                    <p>Айдентика для локального бренда</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02. UX/UI -->
+          <div class="portfolio-category">
+            <button class="portfolio-category__button" type="button" aria-expanded="false" aria-controls="portfolio-uxui">
+              <span class="portfolio-category__number">02</span>
+              <span class="portfolio-category__content">
+                <span class="portfolio-category__name">UX/UI дизайн</span>
+                <span class="portfolio-category__subtitle">Интерфейсы, структура и удобство взаимодействия</span>
+              </span>
+              <span class="portfolio-category__icon">+</span>
+            </button>
+
+            <div class="portfolio-category__panel" id="portfolio-uxui" aria-hidden="true">
+              <div class="portfolio-empty">
+                <span class="portfolio-empty__icon">✿</span>
+                <p>Новые проекты скоро появятся...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03. ГРАФИЧЕСКИЙ ДИЗАЙН -->
+          <div class="portfolio-category">
+            <button class="portfolio-category__button" type="button" aria-expanded="false" aria-controls="portfolio-graphic">
+              <span class="portfolio-category__number">03</span>
+              <span class="portfolio-category__content">
+                <span class="portfolio-category__name">Графический дизайн</span>
+                <span class="portfolio-category__subtitle">Рекламные баннеры, карточки товаров и соцсети</span>
+              </span>
+              <span class="portfolio-category__icon">+</span>
+            </button>
+
+            <div class="portfolio-category__panel" id="portfolio-graphic" aria-hidden="true">
+              <div class="portfolio-gallery">
+                <article class="portfolio-project">
+                  <div class="portfolio-project__image">
+                    <!-- ОБНОВЛЕНО на .webp -->
+                    <img src="images/hero/VB.webp" alt="Карточка товара VB" loading="lazy">
+                  </div>
+                  <div class="portfolio-project__info">
+                    <span>Коммерческий дизайн</span>
+                    <h3>Карточка товара VB</h3>
+                    <p>Оформление товара для маркетплейса</p>
+                  </div>
+                </article>
+
+                <article class="portfolio-project">
+                  <div class="portfolio-project__image">
+                    <!-- ОБНОВЛЕНО на .webp -->
+                    <img src="images/hero/1.webp" alt="Баннер спортивного клуба ПЕТРОГРАДЕЦ" loading="lazy">
+                  </div>
+                  <div class="portfolio-project__info">
+                    <span>Рекламная кампания</span>
+                    <h3>Баннер спортивного клуба ПЕТРОГРАДЕЦ</h3>
+                    <p>Серия рекламных баннеров</p>
+                  </div>
+                </article>
+
+                <article class="portfolio-project">
+                  <div class="portfolio-project__image">
+                    <!-- ОБНОВЛЕНО на .webp -->
+                    <img src="images/hero/2.webp" alt="Баннер спортивного клуба ПЕТРОГРАДЕЦ" loading="lazy">
+                  </div>
+                  <div class="portfolio-project__info">
+                    <span>Рекламная кампания</span>
+                    <h3>Баннер спортивного клуба ПЕТРОГРАДЕЦ</h3>
+                    <p>Серия рекламных баннеров</p>
+                  </div>
+                </article>
+
+                <article class="portfolio-project">
+                  <div class="portfolio-project__image">
+                    <!-- ОБНОВЛЕНО на .webp -->
+                    <img src="images/hero/3.webp" alt="Баннер спортивного клуба ПЕТРОГРАДЕЦ" loading="lazy">
+                  </div>
+                  <div class="portfolio-project__info">
+                    <span>Рекламная кампания</span>
+                    <h3>Баннер спортивного клуба ПЕТРОГРАДЕЦ</h3>
+                    <p>Серия рекламных баннеров</p>
+                  </div>
+                </article>
+
+                <article class="portfolio-project portfolio-project--wide">
+                  <div class="portfolio-project__image">
+                    <img src="images/hero/otsisna.png" alt="Баннер спортивного клуба ОТЧИЗНА" loading="lazy">
+                  </div>
+                  <div class="portfolio-project__info">
+                    <span>Рекламная кампания</span>
+                    <h3>Баннер спортивного клуба ОТЧИЗНА</h3>
+                    <p>Серия рекламных баннеров</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04. ВЕБ-ДИЗАЙН -->
+          <div class="portfolio-category">
+            <button class="portfolio-category__button" type="button" aria-expanded="false" aria-controls="portfolio-web">
+              <span class="portfolio-category__number">04</span>
+              <span class="portfolio-category__content">
+                <span class="portfolio-category__name">Веб-дизайн</span>
+                <span class="portfolio-category__subtitle">Визуальные концепции и дизайн сайтов</span>
+              </span>
+              <span class="portfolio-category__icon">+</span>
+            </button>
+
+            <div class="portfolio-category__panel" id="portfolio-web" aria-hidden="true">
+              <div class="portfolio-gallery">
+                <article class="portfolio-project">
+                  <div class="portfolio-project__image">
+                    <img src="images/hero/photo.jpg" alt="Концепция сайта NFTGO" loading="lazy">
+                  </div>
+                  <div class="portfolio-project__info">
+                    <span>Веб-дизайн</span>
+                    <h3>NFTGO</h3>
+                    <p>Концепция сайта NFT-маркетплейса</p>
+                  </div>
+                </article>
+
+                <article class="portfolio-project">
+                  <div class="portfolio-project__image">
+                    <img src="images/hero/photo.jpg" alt="Концепция веб-страницы" loading="lazy">
+                  </div>
+                  <div class="portfolio-project__info">
+                    <span>Веб-дизайн</span>
+                    <h3>Авторский проект</h3>
+                    <p>Визуальная концепция страницы</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact slide slide--dark">
+      <div class="blob blob--dark-1"></div>
+      <div class="blob blob--dark-2"></div>
+
+      <div class="contact__container">
+        <!-- ЛЕВАЯ КОЛОНКА -->
+        <div class="contact__cta">
+          <div class="contact__photo-wrap">
+            <img src="images/hero/cot.jpg" alt="Маргарита с котом" class="contact__photo">
+          </div>
+          <p class="contact__title">СОЗДАМ ВАШУ ИДЕЮ</p>
+
+          <div class="contact__socials">
+            <a href="https://instagram.com/ТВОЙ_НИК" target="_blank" rel="noopener noreferrer" class="contact__social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/tamae" target="_blank" rel="noopener noreferrer" class="contact__social" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+            <a href="https://vk.ru/mfhvzo" target="_blank" rel="noopener noreferrer" class="contact__social" aria-label="VK"><i class="fab fa-vk"></i></a>
+          </div>
+
+          <p class="contact__info">
+            <a href="https://t.me/tamae" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">tg: @tamae</a> | 
+            <a href="https://vk.ru/mfhvzo" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">vk.ru/mfhvzo</a>
+          </p>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: ФОРМА -->
+        <div class="feedback feedback--glass">
+          <h2 class="section-title section-title--light">ВВЕДИТЕ ТЕКСТ...</h2>
+          <p class="feedback__text">Отправь отзыв и получи котика</p>
+
+          <div class="feedback__form">
+            <div class="feedback__input-wrap">
+              <input type="text" id="reviewMessage" class="feedback__input" placeholder="Ваш отзыв..." aria-label="Ваш отзыв">
+              <div class="feedback__fill" id="reviewFill"></div>
+              <button id="sendReviewBtn" type="button" class="feedback__submit-btn" aria-label="Отправить">
+                <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="catResult" class="feedback__result">
+            <!-- ОБНОВЛЕНО на .webp -->
+            <img id="catImage" class="feedback__cat" src="images/hero/rr.webp" alt="Котик">
+          </div>
+        </div>
+
+        <footer class="footer">© 2026 Маргарита — дизайн + код</footer>
+      </div>
+    </section>
+  </main>
+
+  <button id="scrollToTop" class="scroll-top" type="button" aria-label="Вернуться наверх">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Скрипт -->
+  <script src="js/index.js"></script>
+</body>
+</html>
