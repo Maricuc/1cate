@@ -31,7 +31,7 @@
     }
 
     // ==========================================
-    // 2. ОТЗЫВЫ И КОТИК (localStorage + try/catch)
+    // 2. ОТЗЫВЫ И КОТИК
     // ==========================================
     const reviewButton = document.getElementById('sendReviewBtn');
     const reviewInput = document.getElementById('reviewMessage');
@@ -46,7 +46,6 @@
       thankYouText.textContent = text;
       thankYouText.className = 'feedback__thanks';
       
-      // ПУТЬ К КОТИКУ ОБНОВЛЕН НА WEBP
       catImage.src = 'images/hero/rr.webp'; 
       
       catResult.appendChild(thankYouText);
@@ -55,15 +54,6 @@
     };
 
     if (reviewButton && reviewInput && catResult && catImage) {
-      try {
-        const savedReview = localStorage.getItem('lastReview');
-        if (savedReview) {
-          showCat('С возвращением! Барсик помнит ваш прошлый отзыв.');
-        }
-      } catch (e) {
-        console.warn('LocalStorage недоступен', e);
-      }
-
       reviewButton.addEventListener('click', () => {
         try {
           const message = reviewInput.value.trim();
@@ -75,6 +65,7 @@
           }
 
           localStorage.setItem('lastReview', message);
+          
           showCat();
 
           if (reviewFill) reviewFill.style.width = '100%';
@@ -92,7 +83,7 @@
     }
 
     // ==========================================
-    // 3. ЛАПКИ
+    // 3. ЛАПКИ ПРИ ДВИЖЕНИИ МЫШКИ
     // ==========================================
     if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
       let lastPawTime = 0;
@@ -192,7 +183,7 @@
     });
 
     // ==========================================
-    // 7. БИБЛИОТЕКА GSAP
+    // 7. БИБЛИОТЕКА GSAP (Анимация)
     // ==========================================
     if (typeof gsap !== "undefined" && !prefersReducedMotion) {
       gsap.registerPlugin(ScrollTrigger);
